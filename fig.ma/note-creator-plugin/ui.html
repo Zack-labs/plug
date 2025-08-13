@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <style>
+    body { font-family: sans-serif; margin: 16px; }
+    input, textarea, select, button {
+      width: 100%;
+      margin-top: 8px;
+      padding: 8px;
+      font-size: 14px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+    }
+    button {
+      background: #2d2d2d;
+      color: white;
+      cursor: pointer;
+    }
+    h2 { margin-bottom: 8px; }
+  </style>
+</head>
+<body>
+  <h2>Create / Update Note</h2>
+  <label>Subject:<input id="subject" /></label>
+  <label>Description:<textarea id="description"></textarea></label>
+  <label>Status:
+    <select id="status">
+      <option value="Open">Open</option>
+      <option value="In Progress">In Progress</option>
+      <option value="Closed">Closed</option>
+    </select>
+  </label>
+  <button id="create">Create Note</button>
+  <button id="update">Update Status</button>
+
+  <script>
+    document.getElementById('create').onclick = () => {
+      parent.postMessage({
+        pluginMessage: {
+          type: 'create-note',
+          subject: document.getElementById('subject').value,
+          description: document.getElementById('description').value,
+          status: document.getElementById('status').value
+        }
+      }, '*');
+    };
+
+    document.getElementById('update').onclick = () => {
+      parent.postMessage({
+        pluginMessage: {
+          type: 'update-status',
+          status: document.getElementById('status').value
+        }
+      }, '*');
+    };
+  </script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+{
+  "name": "Smart Notes Widget",
+  "id": "smart-notes-widget",
+  "api": "1.0.0",
+  "widgetApi": "1.0.0",
+  "main": "code.js",
+  "editorType": ["figma"],
+  "containsWidget": true,
+  "documentAccess": "dynamic-page",
+  "networkAccess": {
+    "devAllowedDomains": ["http://127.0.0.1:8000/"]
+  
+  ,"reasoning": "reasoning " },
+  "permissions": ["currentuser"]
+
+}
